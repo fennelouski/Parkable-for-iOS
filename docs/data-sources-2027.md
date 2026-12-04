@@ -8,6 +8,20 @@ _Research date: December 2026_
 - **Data:** none yet. `PRKDataManager -spotsNearDestination` returns three hardcoded Boston addresses after ten polling "tries". The `+` button ("submit a spot") is a placeholder that only logs a message.
 - **Stack:** Objective-C, built for iOS 8/9, `CLGeocoder`, `MKPinAnnotationView`, AddressBook keys, and polling with `performSelector:afterDelay:`.
 
+### Original demo ([video](https://www.youtube.com/shorts/jlJs5QWENng))
+The 2015 demo shows the whole intended flow, all running on the dummy data:
+
+1. **Launch:** the app opens on a full-screen map centered on the user (Boston). A bottom toolbar holds **+** (submit a spot) and **search**.
+2. **Search:** a "Where would you like to go?" alert asks for an address (the demo types "Bowdoin St, Boston").
+3. **Results:** the map zooms to the destination and drops pins on nearby accessible spots. Callouts show the address and spot count (e.g. "19 Myrtle St., Beacon Hill… 2 spots").
+4. **Directions:** the ⓘ on a callout offers driving directions in Apple Maps or Google Maps.
+
+The core loop is **destination → nearby accessible spots → directions**. It is still the right product shape, so the rewrite should keep it and modernize each step:
+- Replace the alert with a search bar + `MKLocalSearchCompleter` autocomplete.
+- Return real results from the spot API. Use annotations that show the count, van accessibility, restrictions, and when the spot was last verified.
+- Add a bottom-sheet list sorted by walking distance to the destination.
+- Replace the alert-based directions prompt with an `MKMapItem` hand-off or a Look Around preview.
+
 The modernization question is mostly a data question. No single source covers accessible parking well, so the app needs a small backend that merges several sources.
 
 ## Candidate sources
